@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "sh.rsap.aeronauticscompat.mixin",
+  "plugin": "sh.rsap.aeronauticscompat.mixin.AeronauticsCompatMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "etched.EtchedStopListeningSoundMixin",
+    "waterframes.WaterFramesSableDistanceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
