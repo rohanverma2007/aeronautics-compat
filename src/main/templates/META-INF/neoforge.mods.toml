@@ -49,3 +49,10 @@ type = "optional"
 versionRange = "${waterframes_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "citadel"
+type = "optional"
+versionRange = "${citadel_version_range}"
+ordering = "AFTER"
+side = "BOTH"

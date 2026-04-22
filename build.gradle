@@ -86,6 +86,7 @@ dependencies {
 jar {
     exclude 'dev/ryanhcode/**'
     exclude 'me/srrapero720/**'
+    exclude 'com/github/alexthe666/**'
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -98,6 +99,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             etched_version_range   : etched_version_range,
             sable_version_range    : sable_version_range,
             waterframes_version_range: waterframes_version_range,
+            citadel_version_range  : citadel_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_license            : mod_license,

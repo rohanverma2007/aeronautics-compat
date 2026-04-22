@@ -4,6 +4,9 @@
   "plugin": "sh.rsap.aeronauticscompat.mixin.AeronauticsCompatMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
+  "mixins": [
+    "citadel.CitadelAdvancedPathNavigateMixin"
+  ],
   "client": [
     "etched.EtchedStopListeningSoundMixin",
     "waterframes.WaterFramesSableDistanceMixin"

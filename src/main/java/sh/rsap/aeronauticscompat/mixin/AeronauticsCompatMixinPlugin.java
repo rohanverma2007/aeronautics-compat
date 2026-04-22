@@ -20,13 +20,16 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
     private static final String SABLE = "dev.ryanhcode.sable.sound.SoundInstanceDelegated";
     private static final String ETCHED = "gg.moonflower.etched.api.sound.StopListeningSound";
     private static final String WATERFRAMES = "me.srrapero720.waterframes.WaterFrames";
+    private static final String CITADEL = "com.github.alexthe666.citadel.server.entity.pathfinding.raycoms.AdvancedPathNavigate";
 
     /** Per-mixin marker-class requirements (all must resolve to apply). */
     private static final Map<String, String[]> REQUIREMENTS = Map.of(
             "sh.rsap.aeronauticscompat.mixin.etched.EtchedStopListeningSoundMixin",
             new String[]{SABLE, ETCHED},
             "sh.rsap.aeronauticscompat.mixin.waterframes.WaterFramesSableDistanceMixin",
-            new String[]{SABLE, WATERFRAMES}
+            new String[]{SABLE, WATERFRAMES},
+            "sh.rsap.aeronauticscompat.mixin.citadel.CitadelAdvancedPathNavigateMixin",
+            new String[]{SABLE, CITADEL}
     );
 
     @Override
@@ -35,7 +38,8 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
         System.out.println("[AeronauticsCompat] Mod detection: "
                 + "sable=" + resolves(SABLE, cl)
                 + " etched=" + resolves(ETCHED, cl)
-                + " waterframes=" + resolves(WATERFRAMES, cl));
+                + " waterframes=" + resolves(WATERFRAMES, cl)
+                + " citadel=" + resolves(CITADEL, cl));
     }
 
     @Override
