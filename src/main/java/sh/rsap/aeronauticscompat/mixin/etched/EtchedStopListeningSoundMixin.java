@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Unique;
 /**
  * Fixes the "jukebox music never stops on a Sable/Create: Aeronautics
  * contraption" bug that affects <em>every</em> music disc (vanilla,
- * datapack, Etched YouTube) as long as Etched is installed.
+ * datapack, Etched) as long as Etched is installed.
  *
  * <p><strong>Root cause.</strong> When a jukebox sound is played on a
  * block sitting in a Sable sub-level (i.e. a moving contraption), Sable's
