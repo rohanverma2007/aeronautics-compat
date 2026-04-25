@@ -23,6 +23,7 @@ import java.util.Map;
 @Pseudo
 @Mixin(value = AirQualityHelper.class, remap = false)
 public abstract class ThickAirAirQualityHelperMixin {
+    private static final double SUB_LEVEL_SEARCH_RADIUS = 64.0;
 
     @Inject(
             method = "getAirQualityAtLocation(Lnet/minecraft/world/entity/LivingEntity;)Lcom/leclowndu93150/thick_air/api/AirQualityLevel;",
@@ -30,31 +31,30 @@ public abstract class ThickAirAirQualityHelperMixin {
             cancellable = true,
             remap = false
     )
-    private static void aeronauticscompat$searchContraptionPlotChunks(
+    private static void aeronauticscompat$searchNearbyPlotChunks(
             LivingEntity entity,
             CallbackInfoReturnable<AirQualityLevel> cir) {
 
         if (entity.level().isClientSide) return;
 
-        // Only intervene when the entity is actually tied to a contraption.
-        // Off-contraption players see vanilla Thick Air behavior unchanged.
-        List<ChunkPos> plotChunks = SableBridge.getTrackingPlotChunks(entity);
-        if (plotChunks.isEmpty()) return;
-
         Level level = entity.level();
         Vec3 eyePos = entity.getEyePosition();
 
-        // Compute the world-space result first by recursing into the
-        // (Level, Vec3) overload. This handles "is the player's eye block
-        // itself a fluid / bubble column" plus the world-space chunk scan.
-        AirQualityLevel worldResult = AirQualityHelper.getAirQualityAtLocation(level, eyePos);
+        // Find every sub-level near the player (not just the one they're on).
+        // Empty when no contraptions are within range — common case, fast path.
+        List<ChunkPos> nearbyPlotChunks =
+                SableBridge.getNearbyPlotChunks(level, eyePos, SUB_LEVEL_SEARCH_RADIUS);
 
-        // GREEN is the best possible — short-circuit, no need to scan plot chunks.
-        if (worldResult == AirQualityLevel.GREEN) return;
+        if (nearbyPlotChunks.isEmpty()) return; // no contraptions nearby; vanilla path is correct
+
+        // Compute the world-space (vanilla Thick Air) result first so we can
+        // merge with sub-level results.
+        AirQualityLevel worldResult = AirQualityHelper.getAirQualityAtLocation(level, eyePos);
+        if (worldResult == AirQualityLevel.GREEN) return; // can't be improved upon
 
         AirQualityLevel best = worldResult;
 
-        for (ChunkPos cp : plotChunks) {
+        for (ChunkPos cp : nearbyPlotChunks) {
             LevelChunk chunk = level.getChunkSource().getChunkNow(cp.x, cp.z);
             if (chunk == null) continue;
 
@@ -66,22 +66,14 @@ public abstract class ThickAirAirQualityHelperMixin {
                 BlockPos pos = entry.getKey();
                 AirQualityLevel quality = entry.getValue();
                 if (quality == null) continue;
-
-                // Skip if not better than what we already have.
                 if (best != null && !quality.isBetterThan(best)) continue;
 
                 double radius = quality.getAirProviderRadius();
                 double radiusSq = radius * radius;
 
-                // distanceSquaredWithSubLevels projects both endpoints out of
-                // their respective sub-levels before measuring — gives the
-                // correct visual world-space distance even though `pos` is
-                // in plot-space coords (~20M out) and `eyePos` is in
-                // world-space.
                 Vec3 bubbleVec = new Vec3(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
                 double distSq = SableBridge.distanceSquaredWithSubLevels(level, eyePos, bubbleVec);
-
-                if (Double.isNaN(distSq)) continue; // bridge unavailable
+                if (Double.isNaN(distSq)) continue;
 
                 if (distSq < radiusSq) {
                     best = quality;
@@ -96,7 +88,7 @@ public abstract class ThickAirAirQualityHelperMixin {
         if (best != null && best != worldResult) {
             cir.setReturnValue(best);
         }
-        // else fall through — original method will run, return worldResult-equivalent.
-        // (Note: HEAD inject without setReturnValue means the original body executes.)
+        // Otherwise fall through and let original method run — it will return
+        // worldResult-equivalent (we computed it above just to compare).
     }
 }
