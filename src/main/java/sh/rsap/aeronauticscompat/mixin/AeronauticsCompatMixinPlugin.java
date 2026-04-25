@@ -14,6 +14,7 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
     private static final String ETCHED = "gg.moonflower.etched.api.sound.StopListeningSound";
     private static final String WATERFRAMES = "me.srrapero720.waterframes.WaterFrames";
     private static final String CITADEL = "com.github.alexthe666.citadel.server.entity.pathfinding.raycoms.AdvancedPathNavigate";
+    private static final String ANOTHER_FURNITURE = "com.starfish_studios.another_furniture.entity.SeatEntity";
 
     /** Per-mixin marker-class requirements (all must resolve to apply). */
     private static final Map<String, String[]> REQUIREMENTS = Map.of(
@@ -47,6 +48,11 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
     }
 
     private static boolean resolves(String fqn, ClassLoader cl) {
+        // IMPORTANT: don't use Class.forName here — it *defines* the class even
+        // with initialize=false, which trips Mixin's "target loaded too early"
+        // check if we happen to probe a class that another mixin wants to
+        // transform. getResource only looks for the .class file on the
+        // classpath; it does not load it.
         String resource = fqn.replace('.', '/') + ".class";
         return cl.getResource(resource) != null;
     }
