@@ -1,9 +1,10 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "another_furniture:seat",
-      "required": false
-    }
+    {"id": "another_furniture:seat", "required": false},
+    {"id": "immersive_paintings:painting", "required": false},
+    {"id": "immersive_paintings:glow_painting", "required": false},
+    {"id": "immersive_paintings:graffiti", "required": false},
+    {"id": "immersive_paintings:glow_graffiti", "required": false}
   ]
 }
