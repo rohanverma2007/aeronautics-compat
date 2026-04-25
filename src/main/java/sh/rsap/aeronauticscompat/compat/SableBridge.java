@@ -9,11 +9,6 @@ import org.slf4j.Logger;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/**
- * Reflective bridge to Sable's {@code SableCompanion}. We don't compile
- * against Sable; lookups short-circuit to a no-op when the class isn't
- * present so the mod stays loadable without Sable.
- */
 public final class SableBridge {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -78,11 +73,6 @@ public final class SableBridge {
         return INSTANCE != null && DIST_SQ_METHOD != null;
     }
 
-    /**
-     * Compute the squared distance between two points including any sub-level
-     * transforms. Returns {@code Double.NaN} when Sable isn't available — the
-     * caller should fall back to vanilla distance in that case.
-     */
     public static double distanceSquaredWithSubLevels(Level level, Position a, Position b) {
         if (!isAvailable()) return Double.NaN;
         try {
@@ -92,18 +82,6 @@ public final class SableBridge {
         }
     }
 
-    /**
-     * Whether the given entity is currently inside a Sable sub-level (i.e.
-     * standing on a contraption / ship). Used by the Citadel pathfinding
-     * guard to avoid rejecting legitimate paths between two entities that
-     * are both on the same contraption — those endpoints have huge
-     * world-space coords by design and would otherwise look identical to
-     * the sub-level entity bleed-through that the guard exists to catch.
-     *
-     * <p>Returns {@code false} if Sable isn't loaded, the membership lookup
-     * isn't available, or the call throws — all of which are fail-safe:
-     * the caller will then fall back to the conservative distance check.
-     */
     public static boolean isInSubLevel(Entity entity) {
         if (entity == null || GET_CONTAINING_ENTITY_METHOD == null) return false;
         try {

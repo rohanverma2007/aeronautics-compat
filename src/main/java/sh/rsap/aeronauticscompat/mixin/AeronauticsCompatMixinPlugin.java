@@ -8,13 +8,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Gates each mixin on the required target mod(s) being present. A mixin is
- * applied only if every marker class it depends on resolves.
- *
- * <p>If a required mod is missing the mixin is silently skipped — the rest
- * of AeronauticsCompat (config, logs, other mixins) keeps working.
- */
 public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
 
     private static final String SABLE = "dev.ryanhcode.sable.sound.SoundInstanceDelegated";
@@ -54,11 +47,6 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
     }
 
     private static boolean resolves(String fqn, ClassLoader cl) {
-        // IMPORTANT: don't use Class.forName here — it *defines* the class even
-        // with initialize=false, which trips Mixin's "target loaded too early"
-        // check if we happen to probe a class that another mixin wants to
-        // transform. getResource only looks for the .class file on the
-        // classpath; it does not load it.
         String resource = fqn.replace('.', '/') + ".class";
         return cl.getResource(resource) != null;
     }

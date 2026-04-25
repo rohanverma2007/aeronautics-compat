@@ -8,15 +8,6 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
 
-/**
- * AeronauticsCompat entry point.
- *
- * <p>All of this mod's actual behavior lives in its mixins — see
- * {@code aeronauticscompat.mixins.json} and
- * {@link sh.rsap.aeronauticscompat.mixin.AeronauticsCompatMixinPlugin} for the
- * list of patches and their per-mod gates. This class just logs what's on the
- * classpath at common setup time so crash reports are easier to read.
- */
 @Mod(AeronauticsCompat.MOD_ID)
 public final class AeronauticsCompat {
 
