@@ -14,7 +14,7 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
     private static final String ETCHED = "gg.moonflower.etched.api.sound.StopListeningSound";
     private static final String WATERFRAMES = "me.srrapero720.waterframes.WaterFrames";
     private static final String CITADEL = "com.github.alexthe666.citadel.server.entity.pathfinding.raycoms.AdvancedPathNavigate";
-    private static final String ANOTHER_FURNITURE = "com.starfish_studios.another_furniture.entity.SeatEntity";
+    private static final String THICK_AIR = "com.leclowndu93150.thick_air.api.AirQualityHelper";
 
     /** Per-mixin marker-class requirements (all must resolve to apply). */
     private static final Map<String, String[]> REQUIREMENTS = Map.of(
@@ -23,7 +23,9 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
             "sh.rsap.aeronauticscompat.mixin.waterframes.WaterFramesSableDistanceMixin",
             new String[]{SABLE, WATERFRAMES},
             "sh.rsap.aeronauticscompat.mixin.citadel.CitadelAdvancedPathNavigateMixin",
-            new String[]{SABLE, CITADEL}
+            new String[]{SABLE, CITADEL},
+            "sh.rsap.aeronauticscompat.mixin.thickair.ThickAirAirQualityHelperMixin",
+            new String[]{SABLE, THICK_AIR}
     );
 
     @Override
@@ -33,7 +35,8 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
                 + "sable=" + resolves(SABLE, cl)
                 + " etched=" + resolves(ETCHED, cl)
                 + " waterframes=" + resolves(WATERFRAMES, cl)
-                + " citadel=" + resolves(CITADEL, cl));
+                + " citadel=" + resolves(CITADEL, cl)
+                + " thick_air=" + resolves(THICK_AIR, cl));
     }
 
     @Override
