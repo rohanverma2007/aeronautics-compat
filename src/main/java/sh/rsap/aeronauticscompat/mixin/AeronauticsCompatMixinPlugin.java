@@ -20,29 +20,30 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
     private static final String PNEUMATIC_CRAFT = "me.desht.pneumaticcraft.common.block.entity.utility.SentryTurretBlockEntity";
 
     /** Per-mixin marker-class requirements (all must resolve to apply). */
-    private static final Map<String, String[]> REQUIREMENTS = Map.of(
-            "sh.rsap.aeronauticscompat.mixin.etched.EtchedStopListeningSoundMixin",
-            new String[]{SABLE, ETCHED},
-            "sh.rsap.aeronauticscompat.mixin.waterframes.WaterFramesSableDistanceMixin",
-            new String[]{SABLE, WATERFRAMES},
-            "sh.rsap.aeronauticscompat.mixin.citadel.CitadelAdvancedPathNavigateMixin",
-            new String[]{SABLE, CITADEL},
-            "sh.rsap.aeronauticscompat.mixin.thickair.ThickAirAirQualityHelperMixin",
-            new String[]{SABLE, THICK_AIR},
-            "sh.rsap.aeronauticscompat.mixin.sable.SubLevelAssemblyHelperMixin",
-            new String[]{SABLE, BITS_N_BOBS},
-            "sh.rsap.aeronauticscompat.mixin.bitsnbobs.CogwheelChainBehaviourMixin",
-            new String[]{SABLE, BITS_N_BOBS},
-            "sh.rsap.aeronauticscompat.mixin.simulated.SimAssemblyHelperMixin",
-            new String[]{SABLE, SIMULATED, BITS_N_BOBS},
-            "sh.rsap.aeronauticscompat.mixin.pneumaticcraft.SentryTurretEntitySelectorMixin",
-            new String[]{SABLE, PNEUMATIC_CRAFT},
-            "sh.rsap.aeronauticscompat.mixin.pneumaticcraft.MovingSoundMinigunMixin",
-            new String[]{SABLE, PNEUMATIC_CRAFT},
-            "sh.rsap.aeronauticscompat.mixin.pneumaticcraft.AbstractPneumaticCraftBlockMixin",
-            new String[]{SABLE, PNEUMATIC_CRAFT}
+    private static final Map<String, String[]> REQUIREMENTS = Map.ofEntries(
+        Map.entry("sh.rsap.aeronauticscompat.mixin.etched.EtchedStopListeningSoundMixin",
+                new String[]{SABLE, ETCHED}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.waterframes.WaterFramesSableDistanceMixin",
+                new String[]{SABLE, WATERFRAMES}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.citadel.CitadelAdvancedPathNavigateMixin",
+                new String[]{SABLE, CITADEL}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.thickair.ThickAirAirQualityHelperMixin",
+                new String[]{SABLE, THICK_AIR}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.sable.SubLevelAssemblyHelperMixin",
+                new String[]{SABLE, BITS_N_BOBS}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.simulated.SimAssemblyHelperMixin",
+                new String[]{SABLE, SIMULATED, BITS_N_BOBS}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.bitsnbobs.CogwheelChainBlockEntityMixin",
+                new String[]{SABLE, BITS_N_BOBS}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.pneumaticcraft.SentryTurretEntitySelectorMixin",
+                new String[]{SABLE, PNEUMATIC_CRAFT}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.pneumaticcraft.MovingSoundMinigunMixin",
+                new String[]{SABLE, PNEUMATIC_CRAFT}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.pneumaticcraft.AbstractPneumaticCraftBlockMixin",
+                new String[]{SABLE, PNEUMATIC_CRAFT}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.sable.ClientPacketListenerMixin",
+                new String[]{SABLE})
     );
-
     @Override
     public void onLoad(String mixinPackage) {
         ClassLoader cl = AeronauticsCompatMixinPlugin.class.getClassLoader();
@@ -54,7 +55,6 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
                 + " thick_air=" + resolves(THICK_AIR, cl)
                 + " bnb=" + resolves(BITS_N_BOBS, cl)
                 + " simulated=" + resolves(SIMULATED, cl)
-                + " pneumaticcraft=" + resolves(PNEUMATIC_CRAFT, cl)
                 + " pneumaticcraft=" + resolves(PNEUMATIC_CRAFT, cl));
     }
 

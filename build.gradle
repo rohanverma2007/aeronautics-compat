@@ -93,6 +93,7 @@ jar {
     exclude 'dev/ryanhcode/**'
     exclude 'dev/simulated_team/**'
     exclude 'me/desht/**'
+    exclude 'net/mehvahdjukaar/**'
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

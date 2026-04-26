@@ -16,7 +16,8 @@
   "client": [
     "etched.EtchedStopListeningSoundMixin",
     "waterframes.WaterFramesSableDistanceMixin",
-    "pneumaticcraft.MovingSoundMinigunMixin"
+    "pneumaticcraft.MovingSoundMinigunMixin",
+    "sable.ClientPacketListenerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

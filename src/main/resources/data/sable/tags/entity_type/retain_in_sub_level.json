@@ -5,6 +5,7 @@
     {"id": "immersive_paintings:painting", "required": false},
     {"id": "immersive_paintings:glow_painting", "required": false},
     {"id": "immersive_paintings:graffiti", "required": false},
-    {"id": "immersive_paintings:glow_graffiti", "required": false}
+    {"id": "immersive_paintings:glow_graffiti", "required": false},
+    {"id": "sleep_tight:bed_entity", "required": false}
   ]
 }
