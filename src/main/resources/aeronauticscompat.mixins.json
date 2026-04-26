@@ -12,7 +12,9 @@
     "bitsnbobs.CogwheelChainBlockEntityMixin",
     "pneumaticcraft.SentryTurretEntitySelectorMixin",
     "pneumaticcraft.AbstractPneumaticCraftBlockMixin",
-    "cobblemon.ProximityPCLinkMixin"
+    "cobblemon.ProximityPCLinkMixin",
+    "cobblemon.PastureLinkManagerMixin",
+    "cobblemon.PokemonEntityRidingMixin"
   ],
   "client": [
     "etched.EtchedStopListeningSoundMixin",

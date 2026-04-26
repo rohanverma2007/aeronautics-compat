@@ -45,6 +45,10 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
         Map.entry("sh.rsap.aeronauticscompat.mixin.sable.ClientPacketListenerMixin",
                 new String[]{SABLE}),
         Map.entry("sh.rsap.aeronauticscompat.mixin.cobblemon.ProximityPCLinkMixin",
+                new String[]{SABLE, COBBLEMON}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.cobblemon.PastureLinkManagerMixin",
+                new String[]{SABLE, COBBLEMON}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.cobblemon.PokemonEntityRidingMixin",
                 new String[]{SABLE, COBBLEMON})
     );
     @Override
