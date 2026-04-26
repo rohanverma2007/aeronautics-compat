@@ -6,11 +6,17 @@
   "minVersion": "0.8",
   "mixins": [
     "citadel.CitadelAdvancedPathNavigateMixin",
-    "thickair.ThickAirAirQualityHelperMixin"
+    "thickair.ThickAirAirQualityHelperMixin",
+    "sable.SubLevelAssemblyHelperMixin",
+    "simulated.SimAssemblyHelperMixin",
+    "bitsnbobs.CogwheelChainBlockEntityMixin",
+    "pneumaticcraft.SentryTurretEntitySelectorMixin",
+    "pneumaticcraft.AbstractPneumaticCraftBlockMixin"
   ],
   "client": [
     "etched.EtchedStopListeningSoundMixin",
-    "waterframes.WaterFramesSableDistanceMixin"
+    "waterframes.WaterFramesSableDistanceMixin",
+    "pneumaticcraft.MovingSoundMinigunMixin"
   ],
   "injectors": {
     "defaultRequire": 1

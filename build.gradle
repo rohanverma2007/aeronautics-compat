@@ -89,6 +89,10 @@ jar {
     exclude 'com/github/alexthe666/**'
     exclude 'com/starfish_studios/**'
     exclude 'com/leclowndu93150/**'
+    exclude 'com/kipti/**'
+    exclude 'dev/ryanhcode/**'
+    exclude 'dev/simulated_team/**'
+    exclude 'me/desht/**'
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

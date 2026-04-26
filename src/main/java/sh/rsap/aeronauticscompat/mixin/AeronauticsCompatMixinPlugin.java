@@ -15,6 +15,9 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
     private static final String WATERFRAMES = "me.srrapero720.waterframes.WaterFrames";
     private static final String CITADEL = "com.github.alexthe666.citadel.server.entity.pathfinding.raycoms.AdvancedPathNavigate";
     private static final String THICK_AIR = "com.leclowndu93150.thick_air.api.AirQualityHelper";
+    private static final String BITS_N_BOBS = "com.kipti.bnb.content.cogwheel_chain.block.CogwheelChainBlockEntity";
+    private static final String SIMULATED = "dev.simulated_team.simulated.util.SimAssemblyHelper";
+    private static final String PNEUMATIC_CRAFT = "me.desht.pneumaticcraft.common.block.entity.utility.SentryTurretBlockEntity";
 
     /** Per-mixin marker-class requirements (all must resolve to apply). */
     private static final Map<String, String[]> REQUIREMENTS = Map.of(
@@ -25,7 +28,19 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
             "sh.rsap.aeronauticscompat.mixin.citadel.CitadelAdvancedPathNavigateMixin",
             new String[]{SABLE, CITADEL},
             "sh.rsap.aeronauticscompat.mixin.thickair.ThickAirAirQualityHelperMixin",
-            new String[]{SABLE, THICK_AIR}
+            new String[]{SABLE, THICK_AIR},
+            "sh.rsap.aeronauticscompat.mixin.sable.SubLevelAssemblyHelperMixin",
+            new String[]{SABLE, BITS_N_BOBS},
+            "sh.rsap.aeronauticscompat.mixin.bitsnbobs.CogwheelChainBehaviourMixin",
+            new String[]{SABLE, BITS_N_BOBS},
+            "sh.rsap.aeronauticscompat.mixin.simulated.SimAssemblyHelperMixin",
+            new String[]{SABLE, SIMULATED, BITS_N_BOBS},
+            "sh.rsap.aeronauticscompat.mixin.pneumaticcraft.SentryTurretEntitySelectorMixin",
+            new String[]{SABLE, PNEUMATIC_CRAFT},
+            "sh.rsap.aeronauticscompat.mixin.pneumaticcraft.MovingSoundMinigunMixin",
+            new String[]{SABLE, PNEUMATIC_CRAFT},
+            "sh.rsap.aeronauticscompat.mixin.pneumaticcraft.AbstractPneumaticCraftBlockMixin",
+            new String[]{SABLE, PNEUMATIC_CRAFT}
     );
 
     @Override
@@ -36,7 +51,11 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
                 + " etched=" + resolves(ETCHED, cl)
                 + " waterframes=" + resolves(WATERFRAMES, cl)
                 + " citadel=" + resolves(CITADEL, cl)
-                + " thick_air=" + resolves(THICK_AIR, cl));
+                + " thick_air=" + resolves(THICK_AIR, cl)
+                + " bnb=" + resolves(BITS_N_BOBS, cl)
+                + " simulated=" + resolves(SIMULATED, cl)
+                + " pneumaticcraft=" + resolves(PNEUMATIC_CRAFT, cl)
+                + " pneumaticcraft=" + resolves(PNEUMATIC_CRAFT, cl));
     }
 
     @Override
