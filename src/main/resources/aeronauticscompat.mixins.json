@@ -11,7 +11,8 @@
     "simulated.SimAssemblyHelperMixin",
     "bitsnbobs.CogwheelChainBlockEntityMixin",
     "pneumaticcraft.SentryTurretEntitySelectorMixin",
-    "pneumaticcraft.AbstractPneumaticCraftBlockMixin"
+    "pneumaticcraft.AbstractPneumaticCraftBlockMixin",
+    "cobblemon.ProximityPCLinkMixin"
   ],
   "client": [
     "etched.EtchedStopListeningSoundMixin",

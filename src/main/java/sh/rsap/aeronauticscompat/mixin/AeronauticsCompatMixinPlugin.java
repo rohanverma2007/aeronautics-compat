@@ -18,6 +18,7 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
     private static final String BITS_N_BOBS = "com.kipti.bnb.content.cogwheel_chain.block.CogwheelChainBlockEntity";
     private static final String SIMULATED = "dev.simulated_team.simulated.util.SimAssemblyHelper";
     private static final String PNEUMATIC_CRAFT = "me.desht.pneumaticcraft.common.block.entity.utility.SentryTurretBlockEntity";
+    private static final String COBBLEMON = "com.cobblemon.mod.common.api.storage.pc.link.ProximityPCLink";
 
     /** Per-mixin marker-class requirements (all must resolve to apply). */
     private static final Map<String, String[]> REQUIREMENTS = Map.ofEntries(
@@ -42,7 +43,9 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
         Map.entry("sh.rsap.aeronauticscompat.mixin.pneumaticcraft.AbstractPneumaticCraftBlockMixin",
                 new String[]{SABLE, PNEUMATIC_CRAFT}),
         Map.entry("sh.rsap.aeronauticscompat.mixin.sable.ClientPacketListenerMixin",
-                new String[]{SABLE})
+                new String[]{SABLE}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.cobblemon.ProximityPCLinkMixin",
+                new String[]{SABLE, COBBLEMON})
     );
     @Override
     public void onLoad(String mixinPackage) {
@@ -55,7 +58,8 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
                 + " thick_air=" + resolves(THICK_AIR, cl)
                 + " bnb=" + resolves(BITS_N_BOBS, cl)
                 + " simulated=" + resolves(SIMULATED, cl)
-                + " pneumaticcraft=" + resolves(PNEUMATIC_CRAFT, cl));
+                + " pneumaticcraft=" + resolves(PNEUMATIC_CRAFT, cl)
+                + " cobblemon=" + resolves(COBBLEMON, cl));
     }
 
     @Override
