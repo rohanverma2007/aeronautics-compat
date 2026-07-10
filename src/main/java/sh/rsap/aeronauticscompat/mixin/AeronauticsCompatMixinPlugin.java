@@ -19,6 +19,9 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
     private static final String SIMULATED = "dev.simulated_team.simulated.util.SimAssemblyHelper";
     private static final String PNEUMATIC_CRAFT = "me.desht.pneumaticcraft.common.block.entity.utility.SentryTurretBlockEntity";
     private static final String COBBLEMON = "com.cobblemon.mod.common.api.storage.pc.link.ProximityPCLink";
+    private static final String STORAGE_DRAWERS = "com.jaquadro.minecraft.storagedrawers.util.WorldUtils";
+    private static final String CHAMELEON = "com.texelsaurus.minecraft.chameleon.util.WorldUtils";
+    private static final String CAMERA = "de.maxhenkel.camera.entities.ImageEntity";
 
     /** Per-mixin marker-class requirements (all must resolve to apply). */
     private static final Map<String, String[]> REQUIREMENTS = Map.ofEntries(
@@ -49,7 +52,13 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
         Map.entry("sh.rsap.aeronauticscompat.mixin.cobblemon.PastureLinkManagerMixin",
                 new String[]{SABLE, COBBLEMON}),
         Map.entry("sh.rsap.aeronauticscompat.mixin.cobblemon.PokemonEntityRidingMixin",
-                new String[]{SABLE, COBBLEMON})
+                new String[]{SABLE, COBBLEMON}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.storagedrawers.StorageDrawersRayTraceMixin",
+                new String[]{SABLE, STORAGE_DRAWERS}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.storagedrawers.ChameleonRayTraceMixin",
+                new String[]{SABLE, CHAMELEON}),
+        Map.entry("sh.rsap.aeronauticscompat.mixin.camera.CameraFrameAssemblyMixin",
+                new String[]{SABLE, CAMERA})
     );
     @Override
     public void onLoad(String mixinPackage) {
@@ -63,7 +72,10 @@ public class AeronauticsCompatMixinPlugin implements IMixinConfigPlugin {
                 + " bnb=" + resolves(BITS_N_BOBS, cl)
                 + " simulated=" + resolves(SIMULATED, cl)
                 + " pneumaticcraft=" + resolves(PNEUMATIC_CRAFT, cl)
-                + " cobblemon=" + resolves(COBBLEMON, cl));
+                + " cobblemon=" + resolves(COBBLEMON, cl)
+                + " storagedrawers=" + resolves(STORAGE_DRAWERS, cl)
+                + " chameleon=" + resolves(CHAMELEON, cl)
+                + " camera=" + resolves(CAMERA, cl));
     }
 
     @Override

@@ -95,6 +95,8 @@ jar {
     exclude 'me/desht/**'
     exclude 'net/mehvahdjukaar/**'
     exclude 'com/cobblemon/**'
+    exclude 'com/jaquadro/**'
+    exclude 'com/texelsaurus/**'
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

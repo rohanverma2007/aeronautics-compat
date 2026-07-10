@@ -14,7 +14,10 @@
     "pneumaticcraft.AbstractPneumaticCraftBlockMixin",
     "cobblemon.ProximityPCLinkMixin",
     "cobblemon.PastureLinkManagerMixin",
-    "cobblemon.PokemonEntityRidingMixin"
+    "cobblemon.PokemonEntityRidingMixin",
+    "storagedrawers.StorageDrawersRayTraceMixin",
+    "storagedrawers.ChameleonRayTraceMixin",
+    "camera.CameraFrameAssemblyMixin"
   ],
   "client": [
     "etched.EtchedStopListeningSoundMixin",
